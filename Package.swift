@@ -16,18 +16,19 @@ let package = Package(
                  targets: ["NeoSwiftSDK"]),
     ],
     dependencies: [
-        .package(path: "Vendor/BigInt"),
+        .package(path: "Vendor/NeoSDKBigInt"),
         .package(path: "Vendor/ASN1"),
         .package(path: "Vendor/SwiftECC"),
         .package(url: "https://github.com/krzyzanowskim/CryptoSwift", "1.8.0"..<"2.0.0"),
-        .package(url: "https://github.com/greymass/swift-scrypt.git", "1.0.0"..<"2.0.0"),
+        .package(path: "Vendor/SwiftScrypt"),
     ],
     targets: [
         .target(name: "NeoSwiftSDK",
-                dependencies: ["ASN1", "BigInt", "CryptoSwift", "SwiftECC",
-                               .product(name: "Scrypt", package: "swift-scrypt")]),
-        .testTarget(name: "NeoSwiftSDKTests",
-                    dependencies: ["NeoSwiftSDK", "BigInt", "SwiftECC"],
-                    resources: [.process("unit/resources/")]),
+                dependencies: ["ASN1", "NeoSDKBigInt", "CryptoSwift", "SwiftECC",
+                               .product(name: "Scrypt", package: "SwiftScrypt")]),
+        .testTarget(
+            name: "NeoSwiftSDKTests",
+            dependencies: ["NeoSwiftSDK"]
+        ),
     ]
 )
