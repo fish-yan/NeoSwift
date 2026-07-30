@@ -16,16 +16,51 @@ let package = Package(
                  targets: ["NeoSwiftSDK"]),
     ],
     dependencies: [
-        .package(path: "Vendor/NeoSDKBigInt"),
-        .package(path: "Vendor/ASN1"),
-        .package(path: "Vendor/SwiftECC"),
         .package(url: "https://github.com/krzyzanowskim/CryptoSwift", "1.8.0"..<"2.0.0"),
-        .package(path: "Vendor/SwiftScrypt"),
     ],
     targets: [
-        .target(name: "NeoSwiftSDK",
-                dependencies: ["ASN1", "NeoSDKBigInt", "CryptoSwift", "SwiftECC",
-                               .product(name: "Scrypt", package: "SwiftScrypt")]),
+        .target(
+            name: "NeoSDKBigInt",
+            path: "Vendor/NeoSDKBigInt/Sources/NeoSDKBigInt",
+            swiftSettings: [.swiftLanguageMode(.v5)]
+        ),
+        .target(
+            name: "ASN1",
+            dependencies: ["NeoSDKBigInt"],
+            path: "Vendor/ASN1/Sources/ASN1",
+            swiftSettings: [.swiftLanguageMode(.v5)]
+        ),
+        .target(
+            name: "SwiftECC",
+            dependencies: ["ASN1", "NeoSDKBigInt"],
+            path: "Vendor/SwiftECC/Sources/SwiftECC",
+            swiftSettings: [.swiftLanguageMode(.v5)]
+        ),
+        .target(
+            name: "libscrypt",
+            path: "Vendor/SwiftScrypt/Sources/libscrypt",
+            sources: [
+                "libscrypt/crypto_scrypt-nosse.c",
+                "libscrypt/sha256.c",
+                "libscrypt/slowequals.c",
+            ]
+        ),
+        .target(
+            name: "Scrypt",
+            dependencies: ["libscrypt"],
+            path: "Vendor/SwiftScrypt/Sources/Scrypt",
+            swiftSettings: [.swiftLanguageMode(.v5)]
+        ),
+        .target(
+            name: "NeoSwiftSDK",
+            dependencies: [
+                "ASN1",
+                "NeoSDKBigInt",
+                "CryptoSwift",
+                "SwiftECC",
+                "Scrypt",
+            ]
+        ),
         .testTarget(
             name: "NeoSwiftSDKTests",
             dependencies: ["NeoSwiftSDK"]

@@ -83,7 +83,7 @@ extension Bool: StringDecodable {
     
 }
 
-extension BInt: StringDecodable, @retroactive Decodable, @retroactive Encodable {
+extension BInt: StringDecodable, Decodable, Encodable {
     
     public init(string: String) throws {
         guard let bInt = BInt(string) else {
