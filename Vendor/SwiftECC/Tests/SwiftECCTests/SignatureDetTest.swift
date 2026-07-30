@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import BigInt
+import NeoSDKBigInt
 
 class SignatureDetTest: XCTestCase {
     

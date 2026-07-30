@@ -7,7 +7,7 @@
 //
 
 import ASN1
-import BigInt
+import NeoSDKBigInt
 
 class EC409k1: Domain2 {
     

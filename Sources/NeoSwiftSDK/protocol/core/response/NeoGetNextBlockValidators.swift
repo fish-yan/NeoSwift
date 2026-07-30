@@ -1,4 +1,4 @@
-import BigInt
+import NeoSDKBigInt
 
 public class NeoGetNextBlockValidators: Response<[NeoGetNextBlockValidators.Validator]> {
     

@@ -14,14 +14,14 @@ let package = Package(
     dependencies: [
         // Dependencies declare other packages that this package depends on.
         .package(path: "../ASN1"),
-        .package(path: "../BigInt"),
+        .package(path: "../NeoSDKBigInt"),
     ],
     targets: [
         // Targets are the basic building blocks of a package. A target can define a module or a test suite.
         // Targets can depend on other targets in this package, and on products in packages this package depends on.
         .target(
             name: "SwiftECC",
-            dependencies: ["ASN1", "BigInt"]),
+            dependencies: ["ASN1", "NeoSDKBigInt"]),
         .testTarget(
             name: "SwiftECCTests",
             dependencies: ["SwiftECC"]),

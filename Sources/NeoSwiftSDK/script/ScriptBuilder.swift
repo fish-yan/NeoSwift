@@ -1,5 +1,5 @@
 
-import BigInt
+import NeoSDKBigInt
 import Foundation
 
 public final class ScriptBuilder {
@@ -49,7 +49,11 @@ public final class ScriptBuilder {
     /// - Parameter params: The list of parameters to add
     /// - Returns: This ScriptBuilder object (self)
     public func pushParams(_ params: [ContractParameter?]) throws -> ScriptBuilder {
-        try params.forEach { _ = try pushParam($0) }
+        // PACK pops values from the VM stack and appends them to the resulting
+        // array in pop order. Push parameters in reverse so the contract sees
+        // the original Swift order. Otherwise, a trailing NEP-17 `data = nil`
+        // argument becomes the first `from` argument at runtime.
+        try params.reversed().forEach { _ = try pushParam($0) }
         return try pushInteger(params.count).opCode(.pack)
     }
     
@@ -115,10 +119,17 @@ public final class ScriptBuilder {
     }
     
     private func padNumber(_ v: BInt, _ length: Int) -> Bytes {
-        let bytes = v.asSignedBytes()
-        if bytes.count == length { return bytes }
-        else if v.signum == -1 { return (Bytes(repeating: 255, count: length - bytes.count) + bytes).reversed() }
-        return Bytes(bytes.reversed() + Bytes(repeating: 0, count: length - bytes.count))
+        // BInt exposes a minimal big-endian two's-complement representation,
+        // while NeoVM PUSHINT operands are fixed-width little-endian values.
+        // Convert first, then extend the most-significant end with the sign
+        // byte. This also handles values whose minimal representation already
+        // occupies the selected width, such as 10_000_000 (00 98 96 80 BE).
+        let littleEndianBytes: Bytes = v.asSignedBytes().reversed()
+        let signExtension: Byte = v.signum == -1 ? 0xff : 0x00
+        return littleEndianBytes + Bytes(
+            repeating: signExtension,
+            count: length - littleEndianBytes.count
+        )
     }
     
     /// Adds a push operation with the given boolean to the script.

@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import BigInt
+import NeoSDKBigInt
 import ASN1
 
 class FuzzTest: XCTestCase {

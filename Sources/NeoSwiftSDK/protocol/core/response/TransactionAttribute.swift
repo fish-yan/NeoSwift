@@ -1,5 +1,5 @@
 
-import BigInt
+import NeoSDKBigInt
 
 public enum TransactionAttribute: ByteEnum, CaseIterable, Sendable {
     

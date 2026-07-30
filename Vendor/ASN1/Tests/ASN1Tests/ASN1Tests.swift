@@ -1,6 +1,6 @@
 import XCTest
 @testable import ASN1
-import BigInt
+import NeoSDKBigInt
 
 final class ASN1Tests: XCTestCase {
     

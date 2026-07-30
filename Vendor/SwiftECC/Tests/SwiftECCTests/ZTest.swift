@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import BigInt
+import NeoSDKBigInt
 
 // Test the twisted brainpool domains
 

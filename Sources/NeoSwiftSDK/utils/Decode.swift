@@ -1,4 +1,4 @@
-import BigInt
+import NeoSDKBigInt
 import Foundation
 
 public protocol StringDecodable {

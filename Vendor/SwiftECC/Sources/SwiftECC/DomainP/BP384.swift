@@ -6,7 +6,7 @@
 //
 
 import ASN1
-import BigInt
+import NeoSDKBigInt
 
 class BP384r1: DomainP {
     

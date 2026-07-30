@@ -2,7 +2,7 @@
 // IMPORTED AND MODIFIED FROM https://github.com/keefertaylor/Base58Swift (MIT)
 // Copyright Keefer Taylor, 2019.
 
-import BigInt
+import NeoSDKBigInt
 import CryptoSwift
 import Foundation
 

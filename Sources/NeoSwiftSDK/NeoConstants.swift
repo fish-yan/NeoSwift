@@ -1,7 +1,7 @@
 
 import Foundation
 @preconcurrency import SwiftECC
-@preconcurrency import BigInt
+@preconcurrency import NeoSDKBigInt
 
 public struct NeoConstants {
 

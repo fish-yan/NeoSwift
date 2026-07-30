@@ -1,5 +1,5 @@
 
-import BigInt
+import NeoSDKBigInt
 import Foundation
 
 public extension BInt {

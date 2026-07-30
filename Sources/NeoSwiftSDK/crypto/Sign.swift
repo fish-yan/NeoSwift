@@ -1,6 +1,6 @@
 
 import ASN1
-import BigInt
+import NeoSDKBigInt
 import Foundation
 import SwiftECC
 

@@ -7,7 +7,7 @@
 
 import XCTest
 import ASN1
-import BigInt
+import NeoSDKBigInt
 
 class ExceptionTest: XCTestCase {
 

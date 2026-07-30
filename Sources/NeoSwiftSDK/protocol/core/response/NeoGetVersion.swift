@@ -1,4 +1,4 @@
-import BigInt
+import NeoSDKBigInt
 
 public class NeoGetVersion: Response<NeoGetVersion.NeoVersion> {
     

@@ -1,6 +1,6 @@
 
 import Foundation
-import BigInt
+import NeoSDKBigInt
 
 public indirect enum StackItem: Hashable, @unchecked Sendable {
     

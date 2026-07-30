@@ -1,5 +1,5 @@
 
-import BigInt
+import NeoSDKBigInt
 import Foundation
 
 /// Contract parameters represent an input parameter for contract invocations.

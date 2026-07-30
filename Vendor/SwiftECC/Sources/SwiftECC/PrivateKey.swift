@@ -7,7 +7,7 @@
 
 import Foundation
 import ASN1
-import BigInt
+import NeoSDKBigInt
 #if canImport(Security)
 import Security
 #elseif os(Linux)
